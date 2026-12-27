@@ -74,7 +74,8 @@ function draw(){
 }
 function begin(){if(started||ended)return;started=true;timer=setInterval(()=>{time--;draw();if(time<=0)finish()},1000);log('⚔️ Giao tranh bắt đầu!')}
 function showEffect(t,icon){let e=el('effect');e.textContent=icon;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');el('status').textContent=t}
-function command(t,kind){if(ended)return;if(!count[t]){join(t);return}if(kind==='attack'){skill(t,'attack')}else{guard[t]=1;hp[t]=Math.min(100,hp[t]+5);score[t]+=5;showEffect(t==='b'?'ĐỘI HÌNH BĂNG PHÒNG THỦ!':'ĐỘI HÌNH HỎA PHÒNG THỦ!','🛡️');log('🛡️ Quân đoàn dựng đội hình phòng thủ.');draw()}}\nfunction join(t){
+function command(t,kind){if(ended)return;if(!count[t]){join(t);return}if(kind==='attack'){skill(t,'attack')}else{guard[t]=1;hp[t]=Math.min(100,hp[t]+5);score[t]+=5;showEffect(t==='b'?'ĐỘI HÌNH BĂNG PHÒNG THỦ!':'ĐỘI HÌNH HỎA PHÒNG THỦ!','🛡️');log('🛡️ Quân đoàn dựng đội hình phòng thủ.');draw()}}
+function join(t){
  if(ended)return;begin();count[t]++;score[t]+=5;players.push({name:'Chiến binh '+(players.length+1),team:t,pts:5});
  let units=el('army');let u=document.createElement('span');u.className='unit '+t;u.style.setProperty('--x',(8+Math.random()*32)+'%');u.style.bottom=(13+Math.random()*16)+'%';u.textContent=troop[t][(count[t]-1)%4];units.appendChild(u);
  showEffect(t==='b'?'🔵 QUÂN BĂNG NGUYÊN TIẾN VÀO!':'🔴 QUÂN HỎA SƠN XUẤT TRẬN!',t==='b'?'❄️':'🔥');log((t==='b'?'🔵':'🔴')+' Một chiến binh gia nhập quân đoàn!');draw();
