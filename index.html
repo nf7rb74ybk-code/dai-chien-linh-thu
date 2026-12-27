@@ -14,7 +14,7 @@ header{text-align:center;padding:8px 0 9px}.eyebrow{font-size:9px;letter-spacing
 .team{font-size:11px;font-weight:1000}.team small{display:block;color:#b5cce0;font-size:9px;font-weight:700}.team.right{text-align:right}.score{font-size:21px;font-weight:1000;line-height:1.1}.blue{color:var(--ice)}.red{color:#ffad76}.timer{font-size:15px;font-weight:1000;color:var(--gold);border:1px solid #8f7548;border-radius:20px;padding:5px 10px;background:#091629;min-width:67px;text-align:center}
 .leaderbars{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0}.leader{background:#102943;border:1px solid #35718d;border-radius:11px;padding:7px 9px}.leader.fire{border-color:#a65b40;background:#34202a}.leaderline{display:flex;justify-content:space-between;gap:4px;font-size:10px;font-weight:900}.bar{height:8px;background:#030a14;border-radius:8px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#35c9ff,#c9f9ff);transition:width .35s}.fire .bar i{background:linear-gradient(90deg,#ffb34d,#ff4d42)}
 .stage{position:relative;border:2px solid #d9c17f;border-radius:17px;overflow:hidden;box-shadow:0 0 26px #50c9f044,0 6px 0 #07101d;background:#10233b;aspect-ratio:9/13;max-height:58svh;min-height:390px}
-canvas{display:block;width:100%;height:100%}.stage-label{position:absolute;top:9px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none;font-size:9px;font-weight:1000;letter-spacing:1px;text-shadow:0 2px 5px #07101d}.stage-label span:first-child{color:#d5f9ff}.stage-label span:last-child{color:#ffe0c9}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%}.stage-label{position:absolute;top:9px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none;font-size:9px;font-weight:1000;letter-spacing:1px;text-shadow:0 2px 5px #07101d}.stage-label span:first-child{color:#d5f9ff}.stage-label span:last-child{color:#ffe0c9}
 .center-badge{position:absolute;top:44px;left:50%;transform:translateX(-50%);padding:5px 10px;border:1px solid #ffe3a0;border-radius:30px;background:#07182dcc;color:#ffe7ad;font-size:9px;font-weight:900;white-space:nowrap;pointer-events:none}
 .status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 2px 7px;font-size:10px;color:#c6d5e5}.live{color:#ff8b78;font-weight:1000}.status strong{color:#ffe19b}
 .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.controls button,.mainbtn{border:1px solid #486986;border-radius:11px;background:linear-gradient(#1c3a58,#10233b);color:#eaf7ff;padding:10px 4px;font-weight:900;font-size:11px;box-shadow:0 3px 0 #030914;touch-action:manipulation}.controls button:active,.mainbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #030914}.controls button.icebtn{border-color:#47b6d3}.controls button.firebtn{border-color:#bb684a}.controls button.special{background:linear-gradient(#74522b,#34243a);border-color:#e7bd6d;color:#ffe8b5}
@@ -53,8 +53,8 @@ canvas{display:block;width:100%;height:100%}.stage-label{position:absolute;top:9
 const canvas=document.getElementById('battle'),ctx=canvas.getContext('2d'),stage=document.getElementById('stage');
 let W=720,H=1040,tick=0,blueHP=100,redHP=100,blueScore=0,redScore=0,energy=60,seconds=300,running=false,last=0,raf=0,particles=[],units=[];
 const rand=(a,b)=>a+Math.random()*(b-a);
-function resize(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);W=canvas.width;H=canvas.height;ctx.setTransform(1,0,0,1,0,0)}
-addEventListener('resize',resize);resize();
+function resize(){const r=stage.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;W=w;H=h;ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',resize);
 function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=4;ctx.stroke()}}
 function glow(x,y,r,color){const g=ctx.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
 function background(){const mid=W/2;let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#173d62');sky.addColorStop(.48,'#315d75');sky.addColorStop(1,'#172d3c');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
@@ -99,7 +99,7 @@ function soldier(x,y,side,i){ctx.save();ctx.translate(x,y);const c=side==='b'?'#
  ctx.fillStyle='#07111c88';ctx.beginPath();ctx.ellipse(0,28,25,8,0,0,7);ctx.fill();
  // legs/body
  ctx.strokeStyle=dark;ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8,4);ctx.lineTo(-12,27);ctx.moveTo(8,4);ctx.lineTo(13,27);ctx.stroke();
- ctx.fillStyle=c;ctx.strokeStyle='#fff0c5';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(-17,-28,34,39,9);ctx.fill();ctx.stroke();
+ ctx.fillStyle=c;ctx.strokeStyle='#fff0c5';ctx.lineWidth=3;ctx.beginPath();ctx.rect(-17,-28,34,39);ctx.fill();ctx.stroke();
  ctx.fillStyle=dark;ctx.beginPath();ctx.arc(0,-39,15,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(-8,-42,5,4);ctx.fillRect(4,-42,5,4);
  ctx.strokeStyle=c;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(15,-17);ctx.lineTo(30,-48);ctx.stroke();ctx.restore()}
 function initUnits(){units=[];for(let i=0;i<7;i++){units.push({side:'b',x:W*(.08+rand(0,.25)),y:H*(.7+rand(0,.09)),i});units.push({side:'r',x:W*(.67+rand(0,.25)),y:H*(.7+rand(0,.09)),i})}}
@@ -107,7 +107,9 @@ function drawUnits(){units.forEach(u=>{if(running){u.x+=u.side==='b'?.22:-.22;if
 function particle(x,y,color){for(let i=0;i<22;i++)particles.push({x,y,vx:rand(-5,5),vy:rand(-7,3),life:rand(25,55),color,size:rand(3,9)})}
 function drawParticles(){particles=particles.filter(p=>p.life-->0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.09;ctx.globalAlpha=Math.max(0,p.life/50);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,7);ctx.fill()});ctx.globalAlpha=1}
 function render(now){tick=now||0;ctx.clearRect(0,0,W,H);background();drawUnits();dragon(W*.19,H*.56,.73);phoenix(W*.81,H*.56,.73);drawParticles();requestAnimationFrame(render)}
-initUnits();requestAnimationFrame(render);
+function bootCanvas(){resize();initUnits();if(W>1&&H>1)requestAnimationFrame(render);else requestAnimationFrame(bootCanvas)}
+requestAnimationFrame(bootCanvas);
+if(window.ResizeObserver){new ResizeObserver(()=>{resize();if(!units.length)initUnits()}).observe(stage)}
 function update(){document.getElementById('blueScore').textContent=String(blueScore).padStart(3,'0');document.getElementById('redScore').textContent=String(redScore).padStart(3,'0');document.getElementById('hpBlue').style.width=blueHP+'%';document.getElementById('hpRed').style.width=redHP+'%';document.getElementById('hpBlueText').textContent=Math.round(blueHP)+'%';document.getElementById('hpRedText').textContent=Math.round(redHP)+'%';document.getElementById('energy').textContent=energy;document.getElementById('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
 function act(type){if(!running){document.getElementById('battleStatus').textContent='Bấm BẮT ĐẦU để vào trận!';return}let special=['blizzard','fireRain'].includes(type);if(special&&energy<25){document.getElementById('battleStatus').textContent='Chưa đủ năng lượng!';return}if(special)energy-=25;else energy=Math.min(100,energy+5);
 if(type==='iceAttack'||type==='blizzard'){redHP=Math.max(0,redHP-(type==='blizzard'?12:5));blueScore+=type==='blizzard'?18:7;particle(W*.67,H*.57,'#8beeff');document.getElementById('battleStatus').textContent=type==='blizzard'?'RỒNG BĂNG: BÃO TUYẾT!':'Quân Băng Tộc tung đòn tấn công!'}
