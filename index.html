@@ -3,64 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07152b">
-<title>Đại Chiến Linh Thú</title>
+<meta name="theme-color" content="#091326">
+<title>ĐẠI CHIẾN LINH THÚ V3</title>
 <style>
-:root{--gold:#ffd66b;--cyan:#59e4ff;--red:#ff765e;--ink:#07152b}
-*{box-sizing:border-box}body{margin:0;background:#050d1c;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.page{max-width:760px;margin:auto;min-height:100vh;padding:10px 10px 28px;background:linear-gradient(#08172c,#101a35 58%,#071225)}
-header{text-align:center;padding:7px 0 10px}.eyebrow{font-size:10px;letter-spacing:2px;color:#b9d9f6}.brand{font-size:clamp(23px,6vw,36px);font-weight:1000;letter-spacing:1px;text-shadow:0 3px 0 #7c321c,0 0 18px #ffb84d}.brand span{color:var(--gold)}.sub{font-size:11px;color:#b9c9e5}
-.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px;background:#0c2441;border:1px solid #4e8db8;border-radius:13px;padding:8px 10px;box-shadow:0 4px 0 #020915}
-.team{font-weight:900;font-size:12px}.team.right{text-align:right}.team small{display:block;font-size:10px;color:#b8cde5;font-weight:600}.vs{font-size:11px;color:var(--gold);font-weight:1000}
-.battle{position:relative;height:clamp(280px,78vw,430px);max-height:430px;overflow:hidden;border:2px solid #e8c66a;border-radius:15px;margin-top:9px;background:linear-gradient(#55c8ef 0%,#a9edff 36%,#328b71 65%,#173e3d 100%);isolation:isolate}
-.scenery{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.sun{position:absolute;right:12%;top:8%;width:45px;height:45px;border-radius:50%;background:#fff6b4;box-shadow:0 0 45px #fff6a6}
-.floating{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:10px;font-weight:900;color:#fff;text-shadow:0 2px 4px #17334c}
-.stage{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-around;padding:0 7% 15px}
-.fighter{width:40%;text-align:center;position:relative;transition:transform .25s}.fighter .emoji{font-size:clamp(72px,19vw,118px);line-height:1.15;filter:drop-shadow(0 8px 5px #102b35aa);animation:bob 2s ease-in-out infinite}.fighter.enemy .emoji{animation-delay:.4s}.fighter.hit{animation:hit .28s}.fighter .name{font-weight:1000;font-size:13px;text-shadow:0 2px 4px #142536}.fighter .kind{font-size:10px;color:#fff;text-shadow:0 1px 4px #000}
-@keyframes bob{50%{transform:translateY(-9px)}}@keyframes hit{25%{transform:translateX(13px) rotate(8deg);filter:brightness(2)}75%{transform:translateX(-5px)}}
-.health{height:11px;background:#13263b;border:1px solid #fff8;border-radius:20px;overflow:hidden;margin:5px 0}.health i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#64f3a5,#d9ff8a);transition:width .3s}.enemy .health i{background:linear-gradient(90deg,#ffca58,#ff674e)}
-.damage{position:absolute;top:24%;left:50%;transform:translateX(-50%);font-size:28px;font-weight:1000;color:#fff5a6;text-shadow:0 3px 5px #9b241e;opacity:0;pointer-events:none}.damage.show{animation:pop .7s ease-out}@keyframes pop{0%{opacity:1;transform:translate(-50%,10px) scale(.6)}100%{opacity:0;transform:translate(-50%,-45px) scale(1.3)}}
-.timer{position:absolute;top:12%;left:50%;transform:translateX(-50%);padding:5px 13px;border-radius:30px;background:#071a32cc;border:1px solid #fff9;font-weight:1000;color:var(--gold);font-variant-numeric:tabular-nums}
-.battle-msg{position:absolute;bottom:7px;left:8px;right:8px;text-align:center;font-size:11px;font-weight:900;text-shadow:0 2px 4px #001}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.join{border:0;border-radius:11px;padding:12px 6px;font-weight:1000;color:#fff;font-size:12px;box-shadow:0 4px 0 #0005}.join.blue{background:linear-gradient(#1688e9,#0753a9)}.join.red{background:linear-gradient(#ff9654,#c83c32)}
-.moves{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}.move{border:1px solid #577b9e;background:linear-gradient(#18385b,#0c203b);color:#fff;border-radius:10px;padding:9px 3px;font-size:11px;font-weight:850}.move:active,.join:active{transform:translateY(2px)}
-.panel{margin-top:10px;background:#0c1d34;border:1px solid #315579;border-radius:13px;padding:10px}.panel-title{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:1000;color:var(--gold);margin-bottom:7px}.rank{display:grid;grid-template-columns:22px 1fr auto;gap:7px;align-items:center;padding:5px 2px;border-bottom:1px solid #ffffff12;font-size:11px}.rank:last-child{border:0}.medal{font-size:13px}.pts{color:#ffdb77;font-weight:900}.empty{text-align:center;color:#a9bad2;font-size:11px;padding:8px}
-.log{height:55px;overflow:auto;font-size:10px;line-height:1.6;color:#c5d8ed}.footer{text-align:center;color:#8298b6;font-size:10px;line-height:1.5;margin:12px 8px}.reset{display:block;margin:9px auto 0;border:1px solid #6a83a3;background:#102640;color:#d9e8ff;padding:8px 18px;border-radius:20px;font-weight:800;font-size:11px}
-@media(min-width:600px){.page{padding:18px}.panel{padding:13px}.rank{font-size:13px}}
+:root{--ice:#55dfff;--fire:#ff8751;--gold:#ffd77d;--bg:#081326}
+*{box-sizing:border-box}body{margin:0;background:#050b17;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{width:min(100%,520px);min-height:100svh;margin:auto;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% 15%,#1d3152,#091326 65%);overflow:hidden}
+header{text-align:center;padding:9px 0 8px}.tag{font-size:9px;letter-spacing:2.4px;color:#a9c4e6;font-weight:800}.logo{font-size:clamp(22px,6vw,31px);font-weight:1000;letter-spacing:.4px;text-shadow:0 3px 0 #723c28,0 0 20px #ffb74d}.logo span{color:var(--gold)}.subtitle{font-size:10px;color:#a9bed8}
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px;background:#102440;border:1px solid #52749b;border-radius:13px;padding:8px 10px;box-shadow:0 4px 0 #030914}
+.side{font-size:11px;font-weight:1000}.side small{display:block;color:#adc3dc;font-size:9px}.side.right{text-align:right}.versus{color:var(--gold);font-size:12px;font-weight:1000}
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}.leader{background:#10223a;border:1px solid #365779;border-radius:11px;padding:7px}.leader.red{border-color:#a65a43}.leader b{font-size:10px;display:flex;justify-content:space-between}.hp{height:8px;background:#030a15;border-radius:10px;overflow:hidden;margin-top:6px}.hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4ed5ff,#b8f6ff);transition:width .3s}.red .hp i{background:linear-gradient(90deg,#ffbd5e,#ff5848)}
+.arena{position:relative;height:min(112vw,540px);min-height:385px;border:2px solid #d7bd76;border-radius:16px;overflow:hidden;background:linear-gradient(#6cc9ed 0%,#b4e8ed 36%,#5a9c80 63%,#173d3a 100%);box-shadow:0 0 24px #55bce733;isolation:isolate}
+.skyglow{position:absolute;width:115px;height:115px;border-radius:50%;top:8%;left:calc(50% - 57px);background:#fff1ac;filter:blur(2px);opacity:.7;box-shadow:0 0 55px #fff3a5}
+.mountain{position:absolute;left:-5%;right:-5%;top:15%;height:32%;background:#527f91;clip-path:polygon(0 80%,17% 20%,28% 69%,47% 0,65% 70%,79% 22%,100% 78%,100% 100%,0 100%);opacity:.9}
+.mountain.back{top:24%;height:25%;background:#316c70;transform:scaleX(-1);opacity:.8}
+.falls{position:absolute;top:26%;left:48%;width:8%;height:31%;background:linear-gradient(90deg,#b9f8ff,#fff,#42c6e8);clip-path:polygon(25% 0,80% 0,100% 100%,0 100%);filter:drop-shadow(0 0 8px #b8f7ff)}
+.hill{position:absolute;bottom:12%;width:65%;height:37%;background:#286a50;border-radius:50% 50% 0 0}.hill.left{left:-22%}.hill.right{right:-22%;background:#754332}
+.ground{position:absolute;bottom:0;left:0;right:0;height:22%;background:linear-gradient(#326d50,#163d37)}
+.path{position:absolute;bottom:1%;left:27%;width:46%;height:19%;background:#b89a68;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);opacity:.8}
+.realm{position:absolute;top:8px;font-size:9px;font-weight:1000;letter-spacing:1px;text-shadow:0 2px 5px #102b3d}.realm.blue{left:10px;color:#d7faff}.realm.red{right:10px;color:#ffe1c3}
+.clock{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#091a30dd;border:1px solid #f8d985;border-radius:30px;padding:5px 12px;color:var(--gold);font-weight:1000;font-size:14px;font-variant-numeric:tabular-nums;z-index:5}
+.crystal{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font-size:38px;filter:drop-shadow(0 0 13px #fff1a1);animation:pulse 1.7s infinite;z-index:1}
+@keyframes pulse{50%{filter:drop-shadow(0 0 23px #fff) brightness(1.4);transform:translate(-50%,-50%) scale(1.12)}}
+.army{position:absolute;inset:0;z-index:2}.unit{position:absolute;bottom:16%;font-size:clamp(20px,6vw,30px);filter:drop-shadow(0 3px 2px #10251e);animation:march 2.1s ease-in-out infinite alternate}.unit.b{left:var(--x);}.unit.r{right:var(--x);animation-direction:alternate-reverse}.unit:nth-child(3n){animation-delay:.4s}.unit:nth-child(4n){animation-delay:.8s}
+@keyframes march{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.chief{position:absolute;bottom:20%;font-size:clamp(66px,19vw,100px);z-index:3;filter:drop-shadow(0 8px 4px #101d2d99);animation:float 2s ease-in-out infinite}.chief.blue{left:7%}.chief.red{right:7%;animation-delay:.5s}@keyframes float{50%{transform:translateY(-9px) rotate(-2deg)}}
+.nameplate{position:absolute;bottom:13%;font-size:9px;font-weight:1000;text-shadow:0 2px 5px #061323;z-index:4}.nameplate.blue{left:7%}.nameplate.red{right:7%}
+.effect{position:absolute;z-index:6;left:50%;top:43%;transform:translate(-50%,-50%);font-size:34px;opacity:0;pointer-events:none}.effect.show{animation:burst .85s ease-out}@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}60%{opacity:1;transform:translate(-50%,-70%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-100%) scale(1.8)}}
+.status{position:absolute;bottom:5px;left:7px;right:7px;text-align:center;font-size:10px;font-weight:1000;text-shadow:0 2px 5px #05101c;z-index:7}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.btn{border:0;border-radius:10px;padding:11px 4px;color:white;font-size:11px;font-weight:1000;box-shadow:0 3px 0 #0005}.bluebtn{background:linear-gradient(#1c9ce9,#0757a8)}.redbtn{background:linear-gradient(#ff9958,#c63c2c)}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}.skill{background:linear-gradient(#203b5b,#10213a);border:1px solid #54789c;color:#fff;border-radius:9px;padding:9px 2px;font-size:10px;font-weight:900}.skill:active,.btn:active{transform:translateY(2px)}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.panel{min-width:0;background:#10213a;border:1px solid #345477;border-radius:11px;padding:9px}.ptitle{font-size:10px;font-weight:1000;color:var(--gold);margin-bottom:6px}.rank{font-size:9px;display:flex;justify-content:space-between;gap:4px;padding:4px 0;border-bottom:1px solid #ffffff14}.rank:last-child{border:0}.points{color:#ffdc83;font-weight:900}.feed{font-size:9px;line-height:1.55;color:#c6d8ec;max-height:100px;overflow:auto}.empty{font-size:9px;color:#9fb4ce}
+.reset{display:block;margin:9px auto 0;padding:7px 16px;background:#142a46;border:1px solid #577493;border-radius:30px;color:#d8eaff;font-size:10px;font-weight:900}.note{text-align:center;color:#829bb9;font-size:9px;line-height:1.45;padding:9px 8px 12px}
+@media(min-width:430px){.arena{height:480px}.unit{font-size:29px}}
 </style>
 </head>
-<body><div class="page">
-<header><div class="eyebrow">THẾ GIỚI HUYỀN THOẠI · MÙA GIẢI 01</div><div class="brand">⚔ ĐẠI CHIẾN <span>LINH THÚ</span></div><div class="sub">Triệu hồi chiến binh · Tranh đoạt viên đá năng lượng</div></header>
-<div class="hud"><div class="team">🔵 PHE LAM<small id="blueCount">0 chiến binh</small></div><div class="vs">VS</div><div class="team right">🔴 PHE HỎA<small id="redCount">0 chiến binh</small></div></div>
-<section class="battle" aria-label="Chiến trường linh thú">
-<svg class="scenery" viewBox="0 0 760 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#d8fbff"/><stop offset="1" stop-color="#28a9d0"/></linearGradient><linearGradient id="hill" x2="0" y2="1"><stop stop-color="#51b982"/><stop offset="1" stop-color="#145447"/></linearGradient></defs>
-<path d="M0 190L110 65 210 170 330 45 470 175 590 58 760 190V430H0Z" fill="#548b9c"/><path d="M0 220L110 95 210 195 330 75 470 200 590 85 760 220V430H0Z" fill="#397d83"/>
-<path d="M0 185Q90 150 160 205T320 190T480 205T650 175T760 205V430H0Z" fill="url(#hill)"/>
-<path d="M340 95Q360 145 350 225L330 295 390 295 375 220 390 130 380 90Z" fill="url(#water)"/><path d="M360 170Q330 240 355 305M380 175Q410 245 385 305" fill="none" stroke="#efffff" stroke-width="8" opacity=".65"/>
-<path d="M0 300Q130 240 250 315T500 300T760 285V430H0Z" fill="#1d654b"/><path d="M0 355Q150 290 270 350T520 340T760 330V430H0Z" fill="#124538"/>
-<g fill="#16543c"><path d="M35 260l-35-80 70 0zM40 215l-45-80 90 0zM690 270l-40-90 80 0zM700 220l-48-90 96 0zM140 285l-28-65 56 0zM560 275l-30-70 60 0z"/></g>
-<g fill="#a6f1a1" opacity=".8"><circle cx="70" cy="285" r="5"/><circle cx="130" cy="320" r="4"/><circle cx="620" cy="300" r="5"/><circle cx="680" cy="330" r="4"/></g>
-</svg><div class="sun"></div><div class="floating">🏞️ THUNG LŨNG THÁC NGỌC</div><div class="timer" id="timer">03:00</div>
-<div class="stage"><div class="fighter" id="blueF"><div class="emoji">🐉</div><div class="name">RỒNG BĂNG</div><div class="kind">Hộ vệ phương Bắc</div><div class="health"><i id="blueHp"></i></div></div><div class="fighter enemy" id="redF"><div class="emoji">🦅</div><div class="name">PHƯỢNG HỎA</div><div class="kind">Chúa tể dung nham</div><div class="health"><i id="redHp"></i></div></div></div>
-<div class="damage" id="damage">-12</div><div class="battle-msg" id="battleMsg">CHỌN PHE ĐỂ TRIỆU HỒI CHIẾN BINH!</div>
-</section>
-<div class="controls"><button class="join blue" onclick="join('b')">🔵 GIA NHẬP PHE LAM</button><button class="join red" onclick="join('r')">🔴 GIA NHẬP PHE HỎA</button></div>
-<div class="moves"><button class="move" onclick="act('b','attack')">❄️ BĂNG KÍCH</button><button class="move" onclick="act('r','attack')">🔥 HỎA KÍCH</button><button class="move" onclick="act('b','shield')">🛡 LÁ CHẮN</button><button class="move" onclick="act('r','shield')">✨ HỘ THỂ</button></div>
-<section class="panel"><div class="panel-title"><span>🏆 BẢNG XẾP HẠNG CHIẾN BINH</span><span id="round">VÒNG 01</span></div><div id="ranking"><div class="empty">Chưa có chiến binh tham gia. Hãy chọn phe!</div></div></section>
-<section class="panel"><div class="panel-title"><span>📜 DIỄN BIẾN CHIẾN TRƯỜNG</span><span id="state">SẴN SÀNG</span></div><div class="log" id="log">Viên đá năng lượng đang chờ chủ nhân xứng đáng...</div></section>
-<button class="reset" onclick="resetGame()">↻ BẮT ĐẦU TRẬN MỚI</button>
-<div class="footer">BẢN THỬ NGHIỆM V2 · Hiện đang mô phỏng chiến đấu bằng nút bấm. Chưa kết nối bình luận, quà tặng hoặc tài khoản TikTok LIVE.</div>
+<body><main class="app">
+<header><div class="tag">HỘI TỤ LINH LỰC · MÙA GIẢI I</div><div class="logo">⚔ ĐẠI CHIẾN <span>LINH THÚ</span></div><div class="subtitle">THỦ LĨNH THỨC TỈNH · QUÂN ĐOÀN XUNG TRẬN</div></header>
+<div class="topbar"><div class="side">🔵 PHE BĂNG<small id="bc">0 chiến binh</small></div><div class="versus">⚔ VS ⚔</div><div class="side right">🔴 PHE HỎA<small id="rc">0 chiến binh</small></div></div>
+<div class="leaders">
+<div class="leader"><b><span>🐉 RỒNG BĂNG</span><span id="bnum">100%</span></b><div class="hp"><i id="bhp"></i></div></div>
+<div class="leader red"><b><span>🦅 PHƯỢNG HỎA</span><span id="rnum">100%</span></b><div class="hp"><i id="rhp"></i></div></div>
 </div>
+<section class="arena">
+<div class="skyglow"></div><div class="mountain"></div><div class="mountain back"></div><div class="falls"></div><div class="hill left"></div><div class="hill right"></div><div class="ground"></div><div class="path"></div>
+<div class="realm blue">❄️ BĂNG NGUYÊN</div><div class="realm red">🌋 HỎA SƠN</div><div class="clock" id="clock">05:00</div><div class="crystal">💎</div>
+<div class="army" id="army"></div>
+<div class="chief blue">🐉</div><div class="chief red">🦅</div><div class="nameplate blue">LONG VƯƠNG</div><div class="nameplate red">PHƯỢNG CHÚA</div>
+<div class="effect" id="effect">❄️</div><div class="status" id="status">CHỌN PHE ĐỂ TRIỆU HỒI QUÂN ĐOÀN!</div>
+</section>
+<div class="controls"><button class="btn bluebtn" onclick="join('b')">🔵 GIA NHẬP PHE BĂNG</button><button class="btn redbtn" onclick="join('r')">🔴 GIA NHẬP PHE HỎA</button></div>
+<div class="skills"><button class="skill" onclick="skill('b','attack')">❄️ BÃO TUYẾT</button><button class="skill" onclick="skill('b','heal')">🛡 GIÁP BĂNG</button><button class="skill" onclick="skill('r','attack')">🔥 HỎA VŨ</button><button class="skill" onclick="skill('r','heal')">✨ PHƯỢNG GIÁP</button></div>
+<div class="below">
+<section class="panel"><div class="ptitle">🏆 TOP CHIẾN BINH</div><div id="ranking" class="empty">Chưa có người tham chiến.</div></section>
+<section class="panel"><div class="ptitle">📜 NHẬT KÝ LIVE</div><div id="feed" class="feed">Trận chiến chưa bắt đầu. Hãy triệu hồi quân đoàn!</div></section>
+</div>
+<button class="reset" onclick="resetGame()">↻ BẮT ĐẦU TRẬN MỚI</button>
+<div class="note">V3 · BẢN MÔ PHỎNG CHIẾN ĐẤU. Nút bấm giả lập tương tác LIVE; chưa kết nối bình luận, quà tặng hoặc tài khoản TikTok thật.</div>
+</main>
 <script>
-const $=id=>document.getElementById(id);let hp={b:100,r:100},count={b:0,r:0},score={b:0,r:0},seconds=180,started=false,ended=false,shield={b:0,r:0},clock=null,people=[];
-function say(s){$('log').innerHTML=s+'<br>'+$('log').innerHTML}
-function render(){ $('blueHp').style.width=hp.b+'%';$('redHp').style.width=hp.r+'%';$('blueCount').textContent=count.b+' chiến binh';$('redCount').textContent=count.r+' chiến binh';$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('ranking').innerHTML=people.length?people.slice().sort((a,b)=>b.points-a.points).slice(0,8).map((p,i)=>'<div class="rank"><span class="medal">'+(['🥇','🥈','🥉'][i]||'🏅')+'</span><span>'+p.name+' · '+(p.team==='b'?'🔵 Lam':'🔴 Hỏa')+'</span><span class="pts">'+p.points+' điểm</span></div>').join(''):'<div class="empty">Chưa có chiến binh tham gia. Hãy chọn phe!</div>'}
-function start(){if(started||ended)return;started=true;$('state').textContent='ĐANG GIAO TRANH';clock=setInterval(()=>{seconds--;render();if(seconds<=0)finish()},1000)}
-function join(t){if(ended)return;count[t]++;score[t]+=5;people.push({name:'Chiến binh '+(people.length+1),team:t,points:5});start();render();$('battleMsg').textContent=t==='b'?'🔵 CHIẾN BINH PHE LAM XUẤT TRẬN!':'🔴 CHIẾN BINH PHE HỎA XUẤT TRẬN!';say('⚔ Một chiến binh gia nhập phe '+(t==='b'?'Lam':'Hỏa')+'.')}
-function act(t,type){if(ended)return;start();let other=t==='b'?'r':'b';if(type==='attack'){let damage=12;if(shield[other]){damage=4;shield[other]=0}hp[other]=Math.max(0,hp[other]-damage);score[t]+=10;let f=$(other==='b'?'blueF':'redF');f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');$('damage').textContent='-'+damage;$('damage').classList.remove('show');void $('damage').offsetWidth;$('damage').classList.add('show');$('battleMsg').textContent=t==='b'?'❄️ RỒNG BĂNG TUNG BĂNG KÍCH!':'🔥 PHƯỢNG HỎA PHÓNG HỎA!';say((t==='b'?'❄️ Phe Lam':'🔥 Phe Hỏa')+' tấn công, gây '+damage+' sát thương!')}else{shield[t]=1;score[t]+=3;$('battleMsg').textContent='🛡️ PHE '+(t==='b'?'LAM':'HỎA')+' KÍCH HOẠT HỘ THỂ!';say('🛡️ Phe '+(t==='b'?'Lam':'Hỏa')+' dựng lá chắn.')}if(people.length){let p=people[people.length-1];p.points+=type==='attack'?10:3}render();if(hp[other]<=0)finish(t)}
-function finish(w){if(ended)return;ended=true;clearInterval(clock);let msg=w?(w==='b'?'🔵 PHE LAM CHIẾN THẮNG!':'🔴 PHE HỎA CHIẾN THẮNG!'):(score.b===score.r?'🤝 HAI PHE HÒA NHAU!':score.b>score.r?'🔵 PHE LAM CHIẾN THẮNG!':'🔴 PHE HỎA CHIẾN THẮNG!');$('battleMsg').textContent=msg;$('state').textContent='ĐÃ KẾT THÚC';say('🏆 '+msg)}
-function resetGame(){clearInterval(clock);hp={b:100,r:100};count={b:0,r:0};score={b:0,r:0};seconds=180;started=false;ended=false;shield={b:0,r:0};people=[];$('state').textContent='SẴN SÀNG';$('battleMsg').textContent='CHỌN PHE ĐỂ TRIỆU HỒI CHIẾN BINH!';$('log').textContent='Viên đá năng lượng đang chờ chủ nhân xứng đáng...';render()}
-render();
+const el=id=>document.getElementById(id);
+let hp={b:100,r:100},count={b:0,r:0},score={b:0,r:0},time=300,started=false,ended=false,guard={b:0,r:0},timer=null,players=[];
+const troop={b:['🧊','🐺','🛡️','🧙‍♂️'],r:['🔥','🦁','⚔️','🧙‍♀️']};
+function log(s){el('feed').innerHTML=s+'<br>'+el('feed').innerHTML}
+function draw(){
+ el('bhp').style.width=hp.b+'%';el('rhp').style.width=hp.r+'%';el('bnum').textContent=hp.b+'%';el('rnum').textContent=hp.r+'%';
+ el('bc').textContent=count.b+' chiến binh';el('rc').textContent=count.r+' chiến binh';
+ el('clock').textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+String(time%60).padStart(2,'0');
+ el('ranking').innerHTML=players.length?players.slice().sort((a,b)=>b.pts-a.pts).slice(0,5).map((p,i)=>'<div class="rank"><span>'+(['🥇','🥈','🥉','🏅','🏅'][i])+' '+p.name+'</span><span class="points">'+p.pts+'</span></div>').join(''):'<span class="empty">Chưa có người tham chiến.</span>';
+}
+function begin(){if(started||ended)return;started=true;timer=setInterval(()=>{time--;draw();if(time<=0)finish()},1000);log('⚔️ Giao tranh bắt đầu!')}
+function showEffect(t,icon){let e=el('effect');e.textContent=icon;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');el('status').textContent=t}
+function join(t){
+ if(ended)return;begin();count[t]++;score[t]+=5;players.push({name:'Chiến binh '+(players.length+1),team:t,pts:5});
+ let units=el('army');let u=document.createElement('span');u.className='unit '+t;u.style.setProperty('--x',(8+Math.random()*32)+'%');u.style.bottom=(13+Math.random()*16)+'%';u.textContent=troop[t][(count[t]-1)%4];units.appendChild(u);
+ showEffect(t==='b'?'🔵 QUÂN BĂNG NGUYÊN TIẾN VÀO!':'🔴 QUÂN HỎA SƠN XUẤT TRẬN!',t==='b'?'❄️':'🔥');log((t==='b'?'🔵':'🔴')+' Một chiến binh gia nhập quân đoàn!');draw();
+}
+function skill(t,type){
+ if(ended)return;begin();let foe=t==='b'?'r':'b';
+ if(type==='attack'){let d=14;if(guard[foe]){d=5;guard[foe]=0}hp[foe]=Math.max(0,hp[foe]-d);score[t]+=12;showEffect(t==='b'?'❄️ BÃO TUYẾT!':'🔥 PHƯỢNG HOÀNG HỎA VŨ!',t==='b'?'❄️':'🔥');log((t==='b'?'🐉 Rồng Băng':'🦅 Phượng Hỏa')+' tung tuyệt kỹ, gây '+d+' sát thương!')}
+ else{guard[t]=1;hp[t]=Math.min(100,hp[t]+8);score[t]+=5;showEffect(t==='b'?'🛡 GIÁP BĂNG KÍCH HOẠT!':'✨ PHƯỢNG GIÁP KÍCH HOẠT!','🛡️');log('🛡️ Thủ lĩnh dựng lá chắn bảo vệ quân đoàn.')}
+ if(players.length)players[players.length-1].pts+=type==='attack'?12:5;draw();if(hp[foe]<=0)finish(t);
+}
+function finish(w){if(ended)return;ended=true;clearInterval(timer);let winner=w||(score.b===score.r?'🤝 HAI PHE HÒA NHAU!':score.b>score.r?'🔵 PHE BĂNG CHIẾN THẮNG!':'🔴 PHE HỎA CHIẾN THẮNG!');let msg=typeof winner==='string'?winner:(w==='b'?'🔵 PHE BĂNG CHIẾN THẮNG!':'🔴 PHE HỎA CHIẾN THẮNG!');el('status').textContent=msg;log('🏆 '+msg+' Trận đấu kết thúc.')}
+function resetGame(){clearInterval(timer);hp={b:100,r:100};count={b:0,r:0};score={b:0,r:0};time=300;started=false;ended=false;guard={b:0,r:0};players=[];el('army').innerHTML='';el('feed').textContent='Trận chiến chưa bắt đầu. Hãy triệu hồi quân đoàn!';el('status').textContent='CHỌN PHE ĐỂ TRIỆU HỒI QUÂN ĐOÀN!';draw()}
+draw();
 </script></body></html>
