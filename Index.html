@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10152d">
+<title>Đại Chiến Linh Thú – Bản mẫu</title>
+<style>
+:root{--bg:#10152d;--panel:#1b2343;--muted:#aab4d4;--blue:#45b8ff;--orange:#ff914d;--gold:#ffd36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#293565 0,#10152d 55%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 30px}.top{text-align:center;padding:10px 0 18px}.tag{display:inline-block;background:#ffffff18;border:1px solid #ffffff25;border-radius:30px;padding:6px 12px;color:#d8e2ff;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(27px,7vw,42px);margin:12px 0 5px;line-height:1.05;text-shadow:0 4px 20px #0008}.sub{color:var(--muted);font-size:14px}
+.arena{background:linear-gradient(145deg,#222e59,#171d3b);border:1px solid #ffffff22;border-radius:24px;padding:16px;box-shadow:0 16px 45px #0005}
+.scoreline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.teamname{font-weight:800;font-size:14px}.blue{color:var(--blue)}.orange{color:var(--orange)}
+.vs{font-size:12px;color:#d4dcf5;background:#ffffff12;border-radius:20px;padding:6px 10px}
+.beasts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.beast{border-radius:18px;padding:13px 8px;text-align:center;min-width:0}.beast.b{background:linear-gradient(150deg,#1a638c88,#172c4c)}.beast.o{background:linear-gradient(150deg,#9a4c2788,#43263b)}
+.avatar{font-size:clamp(58px,15vw,92px);filter:drop-shadow(0 8px 8px #0006);line-height:1.3}.beast strong{display:block;font-size:16px}.beast small{color:#d4dcf5}
+.hp{height:11px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:10px 2px 5px}.fill{height:100%;width:100%;border-radius:20px;transition:width .25s}.fill.b{background:linear-gradient(90deg,#38a9ff,#9ce7ff)}.fill.o{background:linear-gradient(90deg,#ff8b43,#ffd36a)}
+.stats{display:flex;justify-content:space-between;font-size:12px;color:#d5def8}
+.timer{text-align:center;padding:15px 0 5px}.time{font-size:36px;font-weight:900;font-variant-numeric:tabular-nums}.status{font-size:12px;color:var(--gold);margin-top:3px}
+.joinrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.btn{border:0;border-radius:14px;padding:13px 8px;color:#10152d;font-weight:850;font-size:14px;cursor:pointer;box-shadow:0 5px 0 #0003}.btn:active{transform:translateY(2px);box-shadow:0 3px 0 #0003}.btn.bluebtn{background:linear-gradient(135deg,#8be0ff,#3caeff)}.btn.orangebtn{background:linear-gradient(135deg,#ffd08b,#ff8846)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.action{background:#ffffff12;border:1px solid #ffffff24;color:#fff;border-radius:13px;padding:12px 8px;font-weight:750;font-size:13px}.action:disabled{opacity:.35}
+.info{margin-top:14px;background:#ffffff0d;border:1px solid #ffffff18;border-radius:16px;padding:13px}.info h2{font-size:15px;margin:0 0 8px}.log{height:92px;overflow:auto;color:#d4def7;font-size:12px;line-height:1.6}.hint{color:#aab4d4;font-size:11px;text-align:center;margin:13px 4px 0;line-height:1.5}
+.bottom{display:flex;justify-content:center;margin-top:12px}.reset{background:transparent;border:1px solid #ffffff40;color:#dce5ff;border-radius:20px;padding:9px 16px;font-size:12px}
+@media(min-width:600px){.arena{padding:22px}.beast{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="tag">BẢN MẪU THỬ NGHIỆM · V1.0</span>
+    <h1>⚔️ ĐẠI CHIẾN<br>LINH THÚ</h1>
+    <div class="sub">Hai vương quốc · Một viên đá năng lượng</div>
+  </header>
+  <main class="arena">
+    <div class="scoreline">
+      <span class="teamname blue">🔷 VƯƠNG QUỐC LAM</span>
+      <span class="vs">ĐỐI ĐẦU</span>
+      <span class="teamname orange">VƯƠNG QUỐC CAM 🔶</span>
+    </div>
+    <div class="beasts">
+      <section class="beast b">
+        <div class="avatar">🐉</div><strong>Rồng Băng</strong><small>Phe Lam</small>
+        <div class="hp"><div id="hpB" class="fill b"></div></div>
+        <div class="stats"><span>Máu</span><b id="hpBT">100 / 100</b></div>
+        <div class="stats"><span>Người chơi</span><b id="playersB">0</b></div>
+        <div class="stats"><span>Điểm</span><b id="scoreB">0</b></div>
+      </section>
+      <section class="beast o">
+        <div class="avatar">🦅</div><strong>Phượng Hỏa</strong><small>Phe Cam</small>
+        <div class="hp"><div id="hpO" class="fill o"></div></div>
+        <div class="stats"><span>Máu</span><b id="hpOT">100 / 100</b></div>
+        <div class="stats"><span>Người chơi</span><b id="playersO">0</b></div>
+        <div class="stats"><span>Điểm</span><b id="scoreO">0</b></div>
+      </section>
+    </div>
+    <div class="timer"><div class="time" id="timer">03:00</div><div class="status" id="status">● SẴN SÀNG CHIẾN ĐẤU</div></div>
+    <div class="joinrow">
+      <button class="btn bluebtn" onclick="join('b')">THAM GIA PHE LAM</button>
+      <button class="btn orangebtn" onclick="join('o')">THAM GIA PHE CAM</button>
+    </div>
+    <div class="actions">
+      <button class="action" id="attackB" onclick="act('b','attack')">❄️ Phe Lam tấn công</button>
+      <button class="action" id="attackO" onclick="act('o','attack')">🔥 Phe Cam tấn công</button>
+      <button class="action" id="shieldB" onclick="act('b','shield')">🛡️ Phe Lam phòng thủ</button>
+      <button class="action" id="shieldO" onclick="act('o','shield')">🛡️ Phe Cam phòng thủ</button>
+    </div>
+    <section class="info"><h2>📜 Nhật ký trận đấu</h2><div class="log" id="log">Trận đấu chưa bắt đầu. Hãy chọn một phe để tham gia nhé!</div></section>
+    <div class="bottom"><button class="reset" onclick="resetGame()">↻ Chơi lại từ đầu</button></div>
+  </main>
+  <p class="hint">Bản mẫu đang dùng nút bấm giả lập bình luận. Chưa kết nối TikTok LIVE, quà tặng hay tài khoản người xem.</p>
+</div>
+<script>
+let hp={b:100,o:100},players={b:0,o:0},score={b:0,o:0},seconds=180,started=false,ended=false,shield={b:0,o:0},clock=null;
+const $=id=>document.getElementById(id);
+function log(msg){$('log').innerHTML=msg+'<br>'+$('log').innerHTML}
+function update(){
+  ['b','o'].forEach(t=>{$('hp'+(t==='b'?'B':'O')).style.width=hp[t]+'%';$('hp'+(t==='b'?'B':'O')+'T').textContent=hp[t]+' / 100';$('players'+(t==='b'?'B':'O')).textContent=players[t];$('score'+(t==='b'?'B':'O')).textContent=score[t]});
+  $('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+function start(){if(started||ended)return;started=true;$('status').textContent='● TRẬN ĐẤU ĐANG DIỄN RA';clock=setInterval(()=>{seconds--;update();if(seconds<=0)finish()},1000)}
+function join(t){if(ended)return;players[t]++;score[t]+=5;start();update();log((t==='b'?'🔷':'🔶')+' Một chiến binh đã gia nhập phe '+(t==='b'?'Lam':'Cam')+'.')}
+function act(t,type){if(ended)return;start();let other=t==='b'?'o':'b';if(type==='attack'){let damage=12;if(shield[other]>0){damage=Math.max(3,damage-8);shield[other]=0}hp[other]=Math.max(0,hp[other]-damage);score[t]+=10;log((t==='b'?'❄️ Phe Lam':'🔥 Phe Cam')+' tung đòn tấn công!');}else{shield[t]=1;score[t]+=3;log('🛡️ Phe '+(t==='b'?'Lam':'Cam')+' dựng lá chắn.')}update();if(hp[other]<=0)finish(t)}
+function finish(winner){if(ended)return;ended=true;clearInterval(clock);let msg=winner?(winner==='b'?'🔷 PHE LAM CHIẾN THẮNG!':'🔶 PHE CAM CHIẾN THẮNG!'):(score.b===score.o?'🤝 HAI PHE HÒA NHAU!':score.b>score.o?'🔷 PHE LAM CHIẾN THẮNG!':'🔶 PHE CAM CHIẾN THẮNG!');$('status').textContent=msg;log('🏆 '+msg)}
+function resetGame(){clearInterval(clock);hp={b:100,o:100};players={b:0,o:0};score={b:0,o:0};seconds=180;started=false;ended=false;shield={b:0,o:0};$('status').textContent='● SẴN SÀNG CHIẾN ĐẤU';$('log').textContent='Trận đấu chưa bắt đầu. Hãy chọn một phe để tham gia nhé!';update()}
+update();
+</script>
+</body>
+</html>
