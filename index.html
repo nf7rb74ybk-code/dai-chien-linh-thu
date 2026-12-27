@@ -36,11 +36,11 @@ header{text-align:center;padding:9px 0 8px}.tag{font-size:9px;letter-spacing:2.4
 .below{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.panel{min-width:0;background:#10213a;border:1px solid #345477;border-radius:11px;padding:9px}.ptitle{font-size:10px;font-weight:1000;color:var(--gold);margin-bottom:6px}.rank{font-size:9px;display:flex;justify-content:space-between;gap:4px;padding:4px 0;border-bottom:1px solid #ffffff14}.rank:last-child{border:0}.points{color:#ffdc83;font-weight:900}.feed{font-size:9px;line-height:1.55;color:#c6d8ec;max-height:100px;overflow:auto}.empty{font-size:9px;color:#9fb4ce}
 .reset{display:block;margin:9px auto 0;padding:7px 16px;background:#142a46;border:1px solid #577493;border-radius:30px;color:#d8eaff;font-size:10px;font-weight:900}.note{text-align:center;color:#829bb9;font-size:9px;line-height:1.45;padding:9px 8px 12px}
 @media(min-width:430px){.arena{height:480px}.unit{font-size:29px}}
-</style>
+.action-title{margin:10px 2px 5px;text-align:center;font-size:10px;font-weight:1000;letter-spacing:1.3px;color:#f8d985}.skills.special{margin-top:6px}.skills.special .skill{background:linear-gradient(#3b315a,#1b2441);border-color:#8574ad}.side small b{color:#ffe08b}.versus{font-size:9px;line-height:1.4;text-align:center}.topbar{background:linear-gradient(110deg,#12375b,#17213c 50%,#5b2b26)}.arena:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1aa8ed20 0 48%,#ff5d3820 52% 100%);z-index:0;pointer-events:none}.unit{z-index:3;text-shadow:0 0 8px #fff8}.unit.b{animation:advanceBlue 2.8s ease-in-out infinite alternate}.unit.r{animation:advanceRed 2.8s ease-in-out infinite alternate}@keyframes advanceBlue{from{transform:translateX(0) translateY(0)}to{transform:translateX(12px) translateY(-8px)}}@keyframes advanceRed{from{transform:translateX(0) translateY(0)}to{transform:translateX(-12px) translateY(-8px)}}.arena.shake{animation:arenaShake .28s linear}@keyframes arenaShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}</style>
 </head>
 <body><main class="app">
 <header><div class="tag">HỘI TỤ LINH LỰC · MÙA GIẢI I</div><div class="logo">⚔ ĐẠI CHIẾN <span>LINH THÚ</span></div><div class="subtitle">THỦ LĨNH THỨC TỈNH · QUÂN ĐOÀN XUNG TRẬN</div></header>
-<div class="topbar"><div class="side">🔵 PHE BĂNG<small id="bc">0 chiến binh</small></div><div class="versus">⚔ VS ⚔</div><div class="side right">🔴 PHE HỎA<small id="rc">0 chiến binh</small></div></div>
+<div class="topbar"><div class="side">🔵 PHE BĂNG<small><span id="bc">0 chiến binh</span> · <b id="bs">0</b> điểm</small></div><div class="versus"><span id="phase">CHỜ TRẬN</span><br>⚔ VS ⚔</div><div class="side right">🔴 PHE HỎA<small><span id="rc">0 chiến binh</span> · <b id="rs">0</b> điểm</small></div></div>
 <div class="leaders">
 <div class="leader"><b><span>🐉 RỒNG BĂNG</span><span id="bnum">100%</span></b><div class="hp"><i id="bhp"></i></div></div>
 <div class="leader red"><b><span>🦅 PHƯỢNG HỎA</span><span id="rnum">100%</span></b><div class="hp"><i id="rhp"></i></div></div>
@@ -53,7 +53,7 @@ header{text-align:center;padding:9px 0 8px}.tag{font-size:9px;letter-spacing:2.4
 <div class="effect" id="effect">❄️</div><div class="status" id="status">CHỌN PHE ĐỂ TRIỆU HỒI QUÂN ĐOÀN!</div>
 </section>
 <div class="controls"><button class="btn bluebtn" onclick="join('b')">🔵 GIA NHẬP PHE BĂNG</button><button class="btn redbtn" onclick="join('r')">🔴 GIA NHẬP PHE HỎA</button></div>
-<div class="skills"><button class="skill" onclick="skill('b','attack')">❄️ BÃO TUYẾT</button><button class="skill" onclick="skill('b','heal')">🛡 GIÁP BĂNG</button><button class="skill" onclick="skill('r','attack')">🔥 HỎA VŨ</button><button class="skill" onclick="skill('r','heal')">✨ PHƯỢNG GIÁP</button></div>
+<div class="action-title">LỆNH CHỈ HUY QUÂN ĐOÀN</div><div class="skills"><button class="skill" onclick="command('b','attack')">⚔️ BĂNG ĐÁNH</button><button class="skill" onclick="command('b','guard')">🛡 BĂNG THỦ</button><button class="skill" onclick="command('r','attack')">🔥 HỎA ĐÁNH</button><button class="skill" onclick="command('r','guard')">🛡 HỎA THỦ</button></div><div class="skills special"><button class="skill" onclick="skill('b','attack')">❄️ BÃO TUYẾT</button><button class="skill" onclick="skill('b','heal')">💠 GIÁP BĂNG</button><button class="skill" onclick="skill('r','attack')">🔥 HỎA VŨ</button><button class="skill" onclick="skill('r','heal')">✨ PHƯỢNG GIÁP</button></div>
 <div class="below">
 <section class="panel"><div class="ptitle">🏆 TOP CHIẾN BINH</div><div id="ranking" class="empty">Chưa có người tham chiến.</div></section>
 <section class="panel"><div class="ptitle">📜 NHẬT KÝ LIVE</div><div id="feed" class="feed">Trận chiến chưa bắt đầu. Hãy triệu hồi quân đoàn!</div></section>
@@ -68,13 +68,13 @@ const troop={b:['🧊','🐺','🛡️','🧙‍♂️'],r:['🔥','🦁','⚔�
 function log(s){el('feed').innerHTML=s+'<br>'+el('feed').innerHTML}
 function draw(){
  el('bhp').style.width=hp.b+'%';el('rhp').style.width=hp.r+'%';el('bnum').textContent=hp.b+'%';el('rnum').textContent=hp.r+'%';
- el('bc').textContent=count.b+' chiến binh';el('rc').textContent=count.r+' chiến binh';
+ el('bc').textContent=count.b+' chiến binh';el('rc').textContent=count.r+' chiến binh';el('bs').textContent=score.b;el('rs').textContent=score.r;el('phase').textContent=time>240?'TẬP HỢP':time>150?'GIAO TRANH':time>60?'THỦ LĨNH':'TỔNG LỰC';
  el('clock').textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+String(time%60).padStart(2,'0');
  el('ranking').innerHTML=players.length?players.slice().sort((a,b)=>b.pts-a.pts).slice(0,5).map((p,i)=>'<div class="rank"><span>'+(['🥇','🥈','🥉','🏅','🏅'][i])+' '+p.name+'</span><span class="points">'+p.pts+'</span></div>').join(''):'<span class="empty">Chưa có người tham chiến.</span>';
 }
 function begin(){if(started||ended)return;started=true;timer=setInterval(()=>{time--;draw();if(time<=0)finish()},1000);log('⚔️ Giao tranh bắt đầu!')}
 function showEffect(t,icon){let e=el('effect');e.textContent=icon;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');el('status').textContent=t}
-function join(t){
+function command(t,kind){if(ended)return;if(!count[t]){join(t);return}if(kind==='attack'){skill(t,'attack')}else{guard[t]=1;hp[t]=Math.min(100,hp[t]+5);score[t]+=5;showEffect(t==='b'?'ĐỘI HÌNH BĂNG PHÒNG THỦ!':'ĐỘI HÌNH HỎA PHÒNG THỦ!','🛡️');log('🛡️ Quân đoàn dựng đội hình phòng thủ.');draw()}}\nfunction join(t){
  if(ended)return;begin();count[t]++;score[t]+=5;players.push({name:'Chiến binh '+(players.length+1),team:t,pts:5});
  let units=el('army');let u=document.createElement('span');u.className='unit '+t;u.style.setProperty('--x',(8+Math.random()*32)+'%');u.style.bottom=(13+Math.random()*16)+'%';u.textContent=troop[t][(count[t]-1)%4];units.appendChild(u);
  showEffect(t==='b'?'🔵 QUÂN BĂNG NGUYÊN TIẾN VÀO!':'🔴 QUÂN HỎA SƠN XUẤT TRẬN!',t==='b'?'❄️':'🔥');log((t==='b'?'🔵':'🔴')+' Một chiến binh gia nhập quân đoàn!');draw();
